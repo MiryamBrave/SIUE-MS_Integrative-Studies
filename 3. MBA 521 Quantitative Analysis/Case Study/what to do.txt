@@ -1,0 +1,7 @@
+We want to determine:
+1. How many batteries were tested.
+2. How many passed the efficiency test.
+3. How many failed.
+4. The pass and failure percentages.
+
+Kurtosis
