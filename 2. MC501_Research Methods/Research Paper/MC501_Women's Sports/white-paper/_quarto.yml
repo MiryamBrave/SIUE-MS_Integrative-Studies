@@ -1,0 +1,38 @@
+project:
+  type: book
+  output-dir: docs
+
+book:
+  title: "Gendered Representation in Sports Media: A Comparative Content Analysis of Men and Women Fútbol League Match Coverage on Sky Sports YouTube Channels"
+  author: "Mary Awah"
+  # The PDF is always docs/white-paper.pdf, whatever your title is.
+  output-file: "white-paper"
+  chapters:
+    - index.qmd
+    - 01-introduction.qmd
+    - 02-methods.qmd
+    - 03-results.qmd
+    - 04-discussion.qmd
+    - 05-reflection.qmd
+    - references.qmd
+  appendices:
+    - appendix-codebook.qmd
+
+# Every code chunk runs from your workspace's top folder: the folder whose name is at the top of
+# VS Code's Explorer. That is where R starts when you run a line in VS Code, too. So a line that
+# worked in your worksheet, such as read_rds("data/my_analysis.RDS"), works here unchanged.
+knitr:
+  opts_knit:
+    root.dir: ".."
+
+# The paper shows each chunk's table or figure, not its code or its messages.
+execute:
+  echo: false
+  warning: false
+  message: false
+
+format:
+  html:
+    theme: cosmo
+  pdf:
+    documentclass: scrreprt

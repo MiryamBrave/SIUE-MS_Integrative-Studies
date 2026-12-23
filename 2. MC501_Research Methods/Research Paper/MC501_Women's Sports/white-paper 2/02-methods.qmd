@@ -1,0 +1,76 @@
+---
+title: "Methods"
+---
+
+## Unit of Analysis
+
+1 Instagram Reel posted during the Primary or Midterm election seasons
+
+This study will also include the following fields: the date of the post, the number of likes on the post, and the number of views on the post.
+
+## Population, Frame, and Sample
+
+```{=html}
+1 video chosen from @zohrankmamdani or @abdulelsayed's Instagram reel posts during the Primary or Midterm election seasons (For Mamdani, January 1st, 2025 - November 2nd, 2025; for El-Sayed, January 1st, 2026- November 3rd, 2026).
+
+The study draws on a self-created dataset, Mamdani_ElSayed_data.csv which contains a total of 100 videos. All videos were posted in the time period stated above and were chosen by the number of views they had. Data collected along with the videos included the date of publication, the number of views, and the accounts who published the videos.
+
+For my sample reliability test, I coded 20 videos, 10 from @zorhankmamdani and 10 from @abdulelsayed, with the codebook frozen on November 8, 2026. MC 501 Pilot Codes has one row per reel: Video creator(s), video description, link, date posted, view count, draw order, and my five coded variables from each pass. From the overall sample of 100 videos, 10 were randomly chosen from each candidate amounting in 20 total sample videos. Due to the small sample of videos, these videos remained in the sample size for the final coding.
+```
+
+## Data Provenance
+
+```{=html}
+Due to the vast number of videos and a limit on time as the only coder for this project, data was also reduced based on the view count. For El-Sayed, videos with more than two million views were added to the data set, amounting to a total of 38 videos. For Mamdani, videos with more than four million views were added to the data set, amounting to a total of 62 videos.
+
+At the time that the data was first collected, El-Sayed had not yet won the 2026 general midterm election. Following his electoral win, views and likes increased drastically. The data from both politicians was analyzed and recorded after their electoral wins, which affected the viewership of both data sets. While the original content from El-Sayed was collected based on the 2-million-view margin after his electoral win, viewership increased after his electoral win, so, when recording the view counts of the videos, the numbers had increased from collection to analysis. A higher threshold for data collection was chosen for Mamdani because of the popularity his social media page already had at the time this data was initially collected. Setting the threshold at the same number of views for Mamdani as for El-Sayed would have added several more videos to the full data set that was uncompletable due to my time constraints.
+```
+
+## The Codebook
+
+```{=html}
+The codebook was developed prior to coding the first 20 videos and edited for clarity afterwards. It codes for five variables based on the content of the video and caption.
+
+— 'view_count' (1, 0)  Is the main discussion of these posts centered around the economy, healthcare, foreign policy, crime, immigration, gun policy, or abortion? The videos may look different in terms of actual content or storyline, but they must be primarily about one of the above topics. If the video contains discussion of the above topics, it was coded as 1. If there was no discussion of the above topics, it was coded as 0. Topics from each were recorded.
+
+— 'confrontation_establishment' (3, 2, 1, 0) Does the video contain content that is confrontational to an opponent or their political beliefs? Does the video challenge the establishment or the political system? Mark as 1 if the video mentions opponents and how either Mamdani or El-Sayed is a better candidate. Mark as 2 if the video challenges the status quo of the American political system. For both of these categories, list what the confrontation is. Mark as 3 if the video is both confrontational to the establishment and opponents. Mark as 0 if none of the above are present.
+
+— 'Personality' (6, 5, 4, 3, 2, 1, 0) As social media becomes a way to circumvent traditional media sources during a campaign, potential voters are relying on character testaments for voting heuristics (McGregor, 2018). In other words, voters are taking the characteristics, presentation, and personality of the politicians as presented on social media into account when casting their ballot.Mark as 1 if the video “revealed the aspect of a candidate’s personal life” (McGregor, 2018). Mark as 2 if the video “presented family or personal preferences” (McGregor, 2018). Mark as 3 if the video “contained some form of self-disclosure” (McGregor, 2018). Mark as 4 if the video contains discussion of the candidate’s tie to the constituency they are running for. Mark as 5 if the politician is charismatic — which I define as a politician acting in a way that one would not particularly believe a politician would act. Mark as 6 if the video has more than one of the above values and take note of which values are present. Mark as 0 if the video does not discuss any of the above.
+
+— 'religion' (2, 1, 0)  Religious identification was a point of contention for both candidates — who both identify as Muslim — with both opposing candidates and the public condemning their religious beliefs (Offenhartz, 2025; Gibbons, 2026). Mark as 1 if the video content discusses religion and label which religion is mentioned. Mark as 2 if the candidate defends or discusses their religion (Islam) in the video. Mark as 0 if the video does not discuss religion.
+
+— 'virality' (3, 2, 1, 0) A unique aspect of social media is its ability to produce “trends” and “viral” moments that can be recreated. I define virality as something that recreates a trend as seen elsewhere on the platform. The trend could be a song, a dance, a meme, or a sound many people have been using across various video-based platforms. This section also includes moments that became viral moments as a result of the candidate’s media presence. Celebrities also play an increasingly large role in the political realm (both political celebrities such as podcasters or streamers and traditional celebrities). Mark as 3 if the video contains a celebrity of any niche and uses a viral sound, song, dance, meme, or sound. Mark as 2 if the video contains a celebrity from any niche. Mark as 1 if the video content uses a viral sound, song, dance, meme, or sound. Mark as 0 if the video does not use any viral content.
+
+The codebook changed minimally after the sample code. 'establishment' was initially defined as a discussion of other candidates who are currently in charge of government in the United States, it was then changed to include discussion of other candidates and deep democratic issues in America (i.e. capitalism, patriarchy, distribution of wealth). 'virality' was also redefined to include the coding of the politican's behavior. Before coding, I added another value labeled as “charisma,” which I define as the politician acting in a way that you would not particularly think a politician would act. This value also included videos where the politicians seemed to connect with others in the video. 'religion' was simplified to include discussion of multiple religions into one value. If the video mentioned multiple religions (for example, Christianity and Judiasm) it was coded as 1 and labeled. 'virality' was added just before coding the sample. 1 was initially defined to only include  “a song, a dance, a meme, or a sound many people have been using across various video-based platforms,” but was then changed to include moments that broke out of social media and became popular in traditional media and the general zeitgeist that were produced by the politicians themselves. The intial definition of 2 only included traditional celebrities and political celebrities but was redefined to "political actors such as podcasters, streamers, and online influencers." The full codebook, with its decision rules and paraphrased examples, is in Appendix A.
+
+```
+
+## Cases That Did Not Fit
+
+```{=html}
+All the videos collected fit the codebook. There was not a single video that did not at least have one of the five variables present. The codebook was designed to be broad enough to label different aspects previously identified within the videos in order to record the frequency of the variables present. The codebook succeeded in this. If a variable was difficult to define within the video, I refered to case rules previously set within the codebook.
+```
+
+## Preparing the Data
+
+```{=html}
+For the 'confrontation_establishment' variable the coding instructions defined confrontation of candidates and the establishment as seperate. If a video contained both variables it was marked as a seperate numeral. However, for the purposes of the regression analysis, any video that contained confrontation of the establishment was coded as a 1 and the confrontation of just opponents was coded as a 0. This variable was intended to see if discussing the establishment had any effect on the view count.
+```
+
+## Reliability
+
+```{=html}
+
+There is only one coder for this study, so every reliability claim here is about my own consistency over time, intracoder reliability (stability), not agreement between two coders. In order to test my reliability, a sample pilot code was conducted on 20 videos. These videos were coded twice, 48 hours apart. Both passes through the data are mine, so the following figure measures how consistently I apply the codebook over time, not agreement between coders. I will refer to this reliability as stability since I conducted both passes. I used Cohen's kappa to measure my intracoder reliability (stability) for each variable. I chose Cohen's kappa because of its ability to account for the differences in values coded by different coders. This measurement also works well with nominal data, which is the type of data I am collecting. I chose this measurement over Krippendorff's alpha because of its focus on nominal data and its ability to account for chance (Lombard et al., 2002). Cohen's kappa does have its limitations for this study. Cohen's kappa is meant to measure agreement between two coders, since I am only one coder, I will be using it to measure my own stability over time. The percent agreement alone is not enough because it doesn't account for chance agreement.
+
+The threshold for Cohen's kappa is between 0.61-.80, which is considered substantial (Landis & Koch, 1977). A stability figure is a weaker claim than agreement between two coders and will not be reported as if it were one.
+
+I coded all 20 videos on 11/8/26 and re-recorded them on 11/10/26, 48 hours later. I watched the videos in a different order than my first code run, in a different sheet, so I was unable to see the previous code. I then combined both of the codes on Mamdani_ElSayed_Pilot_Codes and computed Cohen’s kappa for each variable. Of my five variables, two did not pass the reliability test with a threshold of .61. *Voter issue: 0.694, Confrontation: 0.600, Personality: 0.608, Religion: 0.845, and Virality: 0.756.* To improve the computation of Cohen's kappa, variables were redefined and altered to improve the stability between different codes. Following the re-definition and all five variables passed the reliability test in the actual passthrough of 50 videos (25 per candidate). Again, these videos were coded twice, 48 hours apart with the first code occuring 11/25/26 and the second occuring 11/27/26. Cohen's Kappa for the five variables were as follows: *Voter issue: 0.802, Confrontation: 0.835, Personality: 0.781, Religion: 0.871, Virality: 0.885.*
+```
+
+## Pre-registration and Departures
+
+```{=html}
+The plan for this study was registered before the final code, however the course file had to be updated after this registration so I had to re-download the course file and re-upload the codebook to the repository. The codebook was frozen on 11/24/26 but only committed to the repository on 12/15/26. The codebook contains the initial reserch question, the hypothesis, the frame, the sample, the variables, the coding procedure, and the reliability threshold. The full repository can be found here: https://github.com/12Chwolfe/mc501-workspace2.git.
+```
+

@@ -1,0 +1,483 @@
+# Results
+
+```{r}
+#| label: setup
+#| include: false
+
+library(tidyverse)
+library(v2v)
+library(irr)
+library(effectsize)
+library(pwr)
+```
+
+```{r}
+# Import data
+
+data <- read.csv("data/Womens_Sports.csv")
+
+eligible_data <- data |>
+  filter(eligible == "Yes")
+```
+
+## Descriptive Statistics
+
+A total of 50 videos were collected for the study, with 25 videos from each channel. Of these, 46 videos met the eligibility criteria, while four were excluded. The final sample consisted of 23 eligible Premier League videos and 23 eligible WSL videos.
+
+```{r}
+#| label: tbl-eligibility
+#| tbl-cap: "Video eligibility by league."
+
+eligibility_table <- data |>
+  count(League.Gender, eligible) |>
+  pivot_wider(
+    names_from = eligible,
+    values_from = n,
+    values_fill = 0
+  ) |>
+  transmute(
+    League = League.Gender,
+    `Eligible Videos` = Yes,
+    `Ineligible Videos` = No
+  )
+
+eligibility_table |>
+  knitr::kable()
+```
+
+### Programming Types
+
+```{r}
+#| label: tbl-programming
+#| tbl-cap: "Distribution of programming types by league."
+
+programming_table <- eligible_data |>
+  count(League.Gender, programming_type_p1) |>
+  group_by(League.Gender) |>
+  mutate(Percentage = round(n / sum(n) * 100, 1)) |>
+  ungroup()
+
+programming_table |>
+  knitr::kable(
+    col.names = c(
+      "League",
+      "Programming Type",
+      "Number of Videos",
+      "Percentage (%)"
+    ),
+    digits = 1
+  )
+```
+
+Analysis was the most common programming type in the Premier League videos, accounting for 16 videos (69.6%). Interviews accounted for four videos (17.4%), while podcasts accounted for three videos (13.0%). In the WSL sample, analysis and interviews each accounted for eight videos (34.8%), while podcasts accounted for seven videos (30.4%).
+
+### Discussion Topics
+
+```{r}
+#| label: tbl-topics
+#| tbl-cap: "Frequency of discussion topics by league."
+
+topic_table <- eligible_data |>
+  select(
+    League.Gender,
+    topic_performance_p1,
+    topic_tactics_p1,
+    topic_controversy_p1
+  ) |>
+  pivot_longer(
+    cols = -League.Gender,
+    names_to = "Topic",
+    values_to = "Present"
+  ) |>
+  count(League.Gender, Topic, Present)
+
+topic_table |>
+  knitr::kable(
+    col.names = c(
+      "League",
+      "Discussion Topic",
+      "Response",
+      "Number of Videos"
+    )
+  )
+```
+
+Performance-related discussion appeared in 22 of the 23 videos from each league (95.7%). Tactical discussion appeared in 22 Premier League videos (95.7%) and 17 WSL videos (73.9%). No controversy-related discussion was recorded in either league's eligible videos.
+
+### Analysis Duration
+
+```{r}
+# Convert time values into seconds
+
+time_to_seconds <- function(x) {
+  vapply(x, function(value) {
+    if (is.na(value) || value == "") {
+      return(NA_real_)
+    }
+
+    parts <- strsplit(value, ":", fixed = TRUE)[[1]]
+
+    as.numeric(parts[1]) * 60 + as.numeric(parts[2])
+  }, numeric(1))
+}
+
+eligible_data <- eligible_data |>
+  mutate(
+    match_seconds = time_to_seconds(match_analysis_duration_p1),
+    club_seconds = time_to_seconds(club_analysis_duration_p1)
+  )
+```
+
+```{r}
+#| label: tbl-duration
+#| tbl-cap: "Descriptive statistics for match-analysis and club-analysis duration by league."
+
+duration_summary <- eligible_data |>
+  group_by(League.Gender) |>
+  summarise(
+    Match_Analysis_Mean = mean(match_seconds, na.rm = TRUE),
+    Match_Analysis_Median = median(match_seconds, na.rm = TRUE),
+    Match_Analysis_Total = sum(match_seconds, na.rm = TRUE),
+    Club_Analysis_Mean = mean(club_seconds, na.rm = TRUE),
+    Club_Analysis_Median = median(club_seconds, na.rm = TRUE),
+    Club_Analysis_Total = sum(club_seconds, na.rm = TRUE)
+  )
+
+duration_summary |>
+  knitr::kable(digits = 2)
+```
+
+The average duration of match analysis was 7 minutes and 47 seconds in Premier League videos, compared with 2 minutes and 40 seconds in WSL videos. The median durations were 7:00 and 2:09, respectively. For club analysis, the average duration was 9:12 for Premier League videos and 4:03 for WSL videos.
+
+### Featured Clubs
+
+```{r}
+#| label: tbl-featured-clubs
+#| tbl-cap: "Frequency of featured clubs by league."
+
+featured_clubs <- eligible_data |>
+  separate_rows(featured_club_p1, sep = ";") |>
+  mutate(
+  featured_club_p1 = str_trim(featured_club_p1),
+  featured_club_p1 = if_else(
+    str_detect(str_to_lower(featured_club_p1), "tottenham|spurs"),
+    "Tottenham Hotspur",
+    featured_club_p1
+  )
+) |>
+  count(League.Gender, featured_club_p1, sort = TRUE)
+
+featured_clubs |>
+  knitr::kable(
+    col.names = c("League", "Featured Club", "Number of Appearances")
+  )
+```
+
+Among the WSL clubs, Chelsea received the most coverage, appearing 12 times, followed by Manchester City with eight appearances and Arsenal with seven appearances.
+
+```{r}
+# Prepare WSL club coverage data
+
+women_clubs <- eligible_data |>
+  filter(League.Gender == "Women") |>
+  separate_rows(featured_club_p1, sep = ";") |>
+  mutate(
+    featured_club_p1 = str_trim(featured_club_p1),
+    featured_club_p1 = if_else(
+      str_detect(str_to_lower(featured_club_p1), "tottenham|spurs"),
+      "Tottenham Hotspur",
+      featured_club_p1
+    )
+  ) |>
+  count(featured_club_p1, sort = TRUE)
+```
+
+## Figures
+
+```{r}
+#| label: fig-programming
+#| fig-cap: "Distribution of programming types by league."
+#| fig-alt: "Bar chart comparing the number of analysis, interview, and podcast videos in the Premier League and WSL samples."
+
+ggplot(eligible_data, aes(x = programming_type_p1, fill = League.Gender)) +
+  geom_bar(position = "dodge") +
+  labs(
+    x = "Programming Type",
+    y = "Number of Videos",
+    fill = "League"
+  ) +
+  theme_minimal()
+```
+
+@fig-programming presents the distribution of programming types across the two leagues.
+
+```{r}
+#| label: fig-analysis-duration
+#| fig-cap: "Average match-analysis and club-analysis duration by league."
+#| fig-alt: "Bar chart comparing average match-analysis and club-analysis durations in Premier League and WSL videos."
+
+duration_data <- eligible_data |>
+  group_by(League.Gender) |>
+  summarise(
+    Match_Analysis = mean(match_seconds, na.rm = TRUE),
+    Club_Analysis = mean(club_seconds, na.rm = TRUE)
+  ) |>
+  pivot_longer(
+    cols = c(Match_Analysis, Club_Analysis),
+    names_to = "Analysis_Type",
+    values_to = "Average_Seconds"
+  )
+
+ggplot(
+  duration_data,
+  aes(x = League.Gender, y = Average_Seconds, fill = Analysis_Type)
+) +
+  geom_col(position = "dodge") +
+  labs(
+    x = "League",
+    y = "Average Duration (Seconds)",
+    fill = "Analysis Type"
+  ) +
+  theme_minimal()
+```
+
+@fig-analysis-duration compares the average amount of match and club analysis in videos from each league.
+
+```{r}
+#| label: fig-topics
+#| fig-cap: "Frequency of performance and tactical discussions by league."
+#| fig-alt: "Bar chart comparing the number of Premier League and WSL videos containing performance and tactical discussions."
+
+topic_data <- eligible_data |>
+  group_by(League.Gender) |>
+  summarise(
+    Performance = sum(topic_performance_p1 == "Yes", na.rm = TRUE),
+    Tactics = sum(topic_tactics_p1 == "Yes", na.rm = TRUE)
+  ) |>
+  pivot_longer(
+    cols = c(Performance, Tactics),
+    names_to = "Topic",
+    values_to = "Number_of_Videos"
+  )
+
+ggplot(
+  topic_data,
+  aes(x = Topic, y = Number_of_Videos, fill = League.Gender)
+) +
+  geom_col(position = "dodge") +
+  labs(
+    x = "Discussion Topic",
+    y = "Number of Videos",
+    fill = "League"
+  ) +
+  theme_minimal()
+```
+
+@fig-topics shows the frequency of performance and tactical discussions in both leagues.
+
+```{r}
+#| label: fig-women-club-coverage
+#| fig-cap: "Distribution of coverage across WSL clubs."
+#| fig-alt: "Horizontal bar chart showing the frequency of appearances of WSL clubs."
+
+ggplot(
+  women_clubs,
+  aes(
+    x = reorder(featured_club_p1, n),
+    y = n
+  )
+) +
+  geom_col(fill = "#E76F51") +
+  coord_flip() +
+  labs(
+    x = "WSL Club",
+    y = "Number of Appearances"
+  ) +
+  theme_minimal()
+```
+
+@fig-women-club-coverage presents the frequency of appearances of individual WSL clubs.
+
+### Commercial Visibility
+
+```{r}
+# Prepare sponsorship comparison data
+
+club_sponsor_lookup <- read.csv("data/Club_Sponsor_Lookup.csv")
+
+sponsor_comparison <- club_sponsor_lookup |>
+  filter(Has_Associated_Mens_Club == "Yes") |>
+  left_join(
+    women_clubs,
+    by = c("Womens_Football_Club" = "featured_club_p1")
+  ) |>
+  mutate(n = replace_na(n, 0))
+```
+
+```{r}
+#| label: fig-sponsorship-comparison
+#| fig-cap: "Association between sponsor counts of associated men's clubs and WSL club appearances."
+#| fig-alt: "Scatterplot comparing sponsor counts for associated men's clubs with the number of appearances of their affiliated WSL clubs."
+
+ggplot(
+  sponsor_comparison,
+  aes(x = Count_Men_Club_Sponsors, y = n)
+) +
+  geom_point(color = "#E76F51", size = 3) +
+  geom_smooth(method = "lm", se = FALSE, color = "grey40") +
+  labs(
+    x = "Number of Sponsors of Associated Men's Club",
+    y = "WSL Club Video Appearances"
+  ) +
+  theme_minimal()
+```
+
+@fig-sponsorship-comparison illustrates the relationship between men's club sponsor counts and the appearances of their affiliated WSL clubs.
+
+```{r}
+#| label: tbl-sponsorship-comparison
+#| tbl-cap: "Sponsor counts and video appearances of WSL clubs."
+
+sponsor_comparison |>
+  select(
+    Womens_Football_Club,
+    Count_Men_Club_Sponsors,
+    n
+  ) |>
+  arrange(desc(n)) |>
+  knitr::kable(
+    col.names = c(
+      "WSL Club",
+      "Men's Club Sponsor Count",
+      "WSL Video Appearances"
+    )
+  )
+```
+
+## Tests of the Research Questions
+
+### RQ1: Eligible Video Sample and Match-Analysis Duration
+
+The sample contained 23 eligible Premier League videos and 23 eligible WSL videos. Because the study initially selected a fixed sample of 25 videos from each channel, the number of eligible videos in this sample cannot establish which channel publishes more eligible videos overall. Therefore, the eligible-video counts are reported descriptively rather than treated as a test of differences in publication volume. The aggregate match-analysis duration was 10,730 seconds for Premier League videos and 3,673 seconds for WSL videos.
+
+A Welch's independent-samples t-test was conducted to compare the average match-analysis duration per video between the two leagues.
+
+```{r}
+match_test <- t.test(
+  match_seconds ~ League.Gender,
+  data = eligible_data
+)
+
+match_effect <- effectsize::cohens_d(
+  match_seconds ~ League.Gender,
+  data = eligible_data
+)
+
+match_power <- pwr.t.test(
+  n = 23,
+  d = abs(match_effect$Cohens_d[1]),
+  sig.level = 0.05,
+  type = "two.sample",
+  alternative = "two.sided"
+)
+
+match_test
+match_effect
+match_power
+```
+
+Premier League videos had a higher average match-analysis duration (M = 466.52 seconds) than WSL videos (M = 159.70 seconds). This difference was statistically significant, t(35.34) = 3.95, p < .001, 95% CI [149.35, 464.30]. The effect size was large (Cohen's d = 1.17, 95% CI [0.53, 1.79]). The estimated statistical power was .973.
+
+### Additional Comparison: Club-Analysis Duration
+
+```{r}
+club_test <- t.test(
+  club_seconds ~ League.Gender,
+  data = eligible_data
+)
+
+club_test
+
+effectsize::cohens_d(
+  club_seconds ~ League.Gender,
+  data = eligible_data
+)
+
+pwr.t.test(
+  n = 23,
+  d = 0.97,
+  sig.level = 0.05,
+  type = "two.sample",
+  alternative = "two.sided"
+)
+```
+
+Premier League videos had a higher average club-analysis duration (M = 552.17 seconds) than WSL videos (M = 242.65 seconds). This difference was statistically significant, t(38.31) = 3.30, p = .002, 95% CI [119.75, 499.29]. The effect size was large (Cohen's d = 0.97, 95% CI [0.36, 1.58]). The estimated statistical power was .896.
+
+### RQ2: WSL Club Attention and Commercial Visibility
+
+A Spearman rank-order correlation was conducted to examine the relationship between the number of sponsors affiliated with men's clubs and the frequency of appearances of their associated WSL clubs.
+
+```{r}
+cor.test(
+  sponsor_comparison$Count_Men_Club_Sponsors,
+  sponsor_comparison$n,
+  method = "spearman",
+  exact = FALSE
+)
+```
+
+```{r}
+# Bootstrap confidence interval
+
+set.seed(123)
+
+boot_rho <- replicate(5000, {
+  sample_data <- sponsor_comparison |>
+    slice_sample(n = nrow(sponsor_comparison), replace = TRUE)
+
+  suppressWarnings(
+    cor(
+      sample_data$Count_Men_Club_Sponsors,
+      sample_data$n,
+      method = "spearman"
+    )
+  )
+})
+
+quantile(
+  boot_rho,
+  c(0.025, 0.975),
+  na.rm = TRUE
+)
+```
+
+```{r}
+# Statistical power
+
+pwr.r.test(
+  n = 16,
+  r = 0.283,
+  sig.level = 0.05,
+  alternative = "two.sided"
+)
+```
+
+The Spearman rank-order correlation showed a weak positive association between the number of sponsors affiliated with men's clubs and the frequency of appearances of their associated WSL clubs (ρ = .283, p = .288, n = 16). The bootstrapped 95% confidence interval ranged from −.253 to .737. The estimated statistical power was .189 (18.9%).
+
+## Robustness Check
+
+A Wilcoxon rank-sum test was conducted as a non-parametric alternative to the Welch's t-test to examine whether the difference in match-analysis duration between the two leagues remained statistically significant.
+
+```{r}
+#| label: tbl-robustness
+#| tbl-cap: "Wilcoxon rank-sum test comparing match-analysis duration by league."
+
+wilcox.test(
+  match_seconds ~ League.Gender,
+  data = eligible_data,
+  exact = FALSE
+)
+```
+
+The Wilcoxon rank-sum test also showed a statistically significant difference in match-analysis duration between Premier League and WSL videos (W = 425.5, p < .001). This result was consistent with the Welch's t-test.

@@ -1,0 +1,105 @@
+# Results
+
+```{r}
+#| label: setup
+#| include: false
+library(tidyverse)
+library(v2v)
+
+```
+
+```{r}
+analysis <- read_rds("data/twitch_analysis.RDS")
+```
+
+\`\`\`\`markdown
+
+```{r}
+The analysis dataset held `r format(nrow(analysis), big.mark = ",")` messages,
+of which `r format(nrow(drop_na(analysis, channel_type)), big.mark = ",")`
+carried a channel type.
+```
+
+\`\`\`\`markdown
+
+```{r}
+#| label: fig-length
+#| echo: false
+#| fig-cap: "Message length by channel type."
+#| fig-alt: "Histogram: most messages in both channel types run under 25 characters."
+analysis %>%
+  filter(!is.na(channel_type), message_length <= 200) %>%   # the longest messages left off the axis
+  ggplot(aes(x = message_length, fill = channel_type)) +
+  geom_histogram(binwidth = 5) +
+  scale_fill_v2v() +
+  labs(x = "Characters per message", y = "Messages", fill = "Channel type") +
+  theme_v2v()
+```
+
+fig-length shows how long messages run in each kind of channel. \`\`\`\`
+
+```{r}
+analysis <-read_csv("Mamdani_ElSayed_data.csv") %>%
+  transmute(
+    DV_1   = log10(view_count + 1),
+    IV_1    = factor(issues),
+    IV_2    = factor(confrontation_establishment),
+    IV_3    = factor(Personality),
+    IV_4    = factor(religion),
+    IV_5    = factor(virality)
+ )
+
+glimpse(analysis)
+```
+
+## Descriptive Statistics
+
+The 50 videos were coded on five variables. Variable 1, voter issues/campaign promises, found that a vast majority of the videos discused voter issues with the combined percentage being 72%, El-Sayed 76%, and Mamdani at 68%.
+
+Variable 2, confrontation, found that a majority of the videos were not confrontational in any way (34% combined, 32% for El-Sayed, and 36% for Mamdani). Confrontation of opponents was the lowest percentage (16% combined, 8% for El-Sayed, and 24% for Mamdani). There was a variance between the two candidates in the definition that combined confrontation of the establishment and opponents with Mamdani's coded videos being 36% confrontational to both and El-Sayed's only being 16% (26% combined).
+
+Variable 3, personality, had the largest variation due to the many different definitions. However for both candidates, a majority of the videos contained multiple definitions (58% combined, 52% for El-Sayed, and 64% for Mamdani). Charisma had the highest share of the percentage outside of the multiple definitions (20% combined, 28% for El-Sayed, and 12% for Mamdani). The other definitions held very low percentages. However, these variables were necessary to be included because of the definition including multiple definitions. Personal life was 0% of the overall share. However, this variable was often found with other variables.
+
+Variable 4, religion, was not significant at all. 82% of the videos combined (80% for El-Sayed and 84% for Mamdani) did not mention religion at all. 12% of the videos combined and for El-Sayed and Mamdani separately mentioned Islam. The rest of the percentage went to other religions (6% combined, 8% for El-Sayed, and 4% for Mamdani).
+
+Variable 4, virality was more varied. The highest percentage did not contain any "viral" moments or celebrities (40% combined, 36% for El-Sayed, and 44% for Mamdani). The second highest percentage was a viral moment, song, dance, meme, or sound (30% combined, 32% for El-Sayed, and 28% for Mamdani). Celebrity had the next highest percentage with all the percentages being 16%. The lowest percentage was the definition including both celebrity and viral (14% combined, 16% for El-Sayed, and 12% for Mamdani).
+
+In order to see if any of these variables had an impact on the virality of the selected videos a linear regression was conducted. View Count served as the dependent variable with the coded variables being the independent variable. The regression, however, found that only all of the variables combined had a slightly significant result. None of the variables alone had any significant impact on the view count of the videos. Overall, the regression had a very small effect size (0.1085). The p-value is 0.3893 (not significant). The degree of freedom is 1.071 on 5 and 44.
+
+## Figures
+
+```{r}
+#| label: fig-3-1-qq
+#| fig-cap: "Q-Q plot of standardized residuals."
+#| fig-alt: "Q-Q plot of the standardized residuals. The points have a slight S curve indicating that this is a normal distribution with slight deviations."
+#| echo: false
+plot(regression1, which = 2)
+library(ggplot2)
+
+fig_3_1 <- ggplot(data = data.frame(std_resid = rstandard(regression1)), aes(sample = std_resid)) +
+  stat_qq() +
+  stat_qq_line(linetype = "dashed", color = "gray40") +
+  labs(
+    title = "Q-Q plot",
+    x = "Theoretical Quantiles",
+    y = "Standardized Residuals"
+  ) +
+  theme_minimal()
+
+ggsave("3.1.png", plot = fig_3_1, width = 6, height = 4.5, dpi = 300)
+
+fig_3_1
+```
+
+## Tests of the Research Questions
+
+My data could not directly test my research questions. However, it was able to provide information to help explain what could possibly answer my research quesitons and support my hypothesis. See discussion for more.
+
+## Robustness Check
+
+Because the view counts were heavily skewed (the highest being 54.7 million and the lowest being 2.1 million) the dependent variable was reduced using the Base-10 Logarithm. This normalized the distributions of the residuals resulting in only a slight s-curve.
+
+```{r}
+regression1 <- lm(DV_1 ~ IV_1 + IV_2 + IV_3 + IV_4 + IV_5, data = analysis)
+summary(regression1)
+```

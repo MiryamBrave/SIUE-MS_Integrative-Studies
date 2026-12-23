@@ -1,0 +1,150 @@
+# Codebook
+
+**Author:** \<12Chwolfe\> **Version:** Final Draft **Date:** <Y2026-11-26>
+
+# Part 1: Codebook
+
+## Study overview
+
+This code book seeks to measure the negativity or positivity of different Instagram campaigns of democratic socialist candidates.
+
+Research question: How do the social media campaigns of democratic socialist candidates differ across political environments? Hypotheis: Democratic socialists focusing their social media content on campaign promises related to issues most Americans care about (ie the economy and healthcare) leads to a higher voter turnout for the candidate despite their controversial identification with a third party.
+
+Research material: Instagram Reel posts from the official campaign accounts of democratic socialist candidates Abdul El-Sayed and Zorhan Mamdani. Data from El-Sayed's campaign was collected from 1/1/2026 through 11/2/2026 videos with more than 2 million views were collected, and data from Mamdani's campaign was collected from 1/1/2025 through 11/3/2025 videos more than 4 million views were collected. If videos across the two candidates were similar upon data collection, I also added them to the sample even if they did not meet the view threshold.
+
+## Unit of analysis
+
+1 Instagram Reel posted during the Primary or Midterm election seasons
+
+1 video chosen in the previous part of the study during the Primary or Midterm election seasons (For Mamdani, January 1st, 2025 - November 2nd, 2025; for El-Sayed, January 1st, 2026- November 3rd, 2026).
+
+This study will also include the following fields: the date of the post, the number of likes on the post, and the number of views on the post.
+
+Following the election, I will also be using exit polling data to determine the voter turnout and demographic information of the voters in the constituencies of each candidate. This will allow me to determine if the social media campaigns of each candidate had an effect on voter turnout and if the campaigns were effective in reaching their target audience (younger voters).
+
+## Variables
+
+### Variable 1: Discussion of Voter Issues/ Campaign Promises
+
+| *Conceptual definition and source* \| Whether or not the posts chosen discuss a topic identified as a top issue for past voters through 2024 exit poll data. “Top issues” are also identified through opinion polling, but in an attempt to equalize results due to the different time periods of Mamdani and El-Sayed’s elections, I will be using data from before their elections. These are the issues according to exit polls conducted during the 2024 election, with over 50% of voters identifying them as major issues. These top issues often align with campaign promises (Abbe et al., 2003). Is the main discussion of these posts centered around the economy, healthcare, foreign policy, crime, immigration, gun policy, or abortion? The videos may look different in terms of actual content or storyline, but they must be primarily about one of the above topics. \|
+
+| *Operational definition* \| Watch the whole video. Mark as 1 if the video centers around any of these issues. Then write down the major topics; if the video includes multiple issues, write down all of them. If not, mark as 0. \|
+
+| *Level of measurement, and what it allows* \| Nominal. Two named categories with no order, with the potential for a chi-squared test of association.\|
+| Coded values \|1 - Centered around top issue/campaign promise. 0 - No discussion of top issue/campaign promise. \|
+
+| *Edge-case decision rules* \| If the post does not explicitly talk about the issues but mentions an important aspect of the campaign or a slogan, mark as 1. If you cannot tell what the post is talking about or if there is an issue or campaign promise present, refer to the candidate’s campaign website.\|
+
+| *Validity sentence* \| I would doubt the validity of this variable if most of the content did not center around issues and campaign promises. \|
+
+### Variable 2: Discussion of Opponents/Confrontational
+
+| *Conceptual definition and source* \| Election campaigns are against other opponents. Therefore, a major part of a social media campaign is candidates confronting opponents in an attempt to sway voters not to support them (Apuke, 2018). Does the video contain content that is confrontational to an opponent or their political beliefs? \|
+
+| *Operational definition*\| Watch the whole video. Mark as 1 if the video mentions opponents and how either Mamdani or El-Sayed is a better candidate. Mark as 2 if the video challenges the status quo of the governmental seat they are campaigning for. For both of these categories, list what the confrontation is. Mark as 3 if the video is both confrontational to the establishment and opponents. Mark as 0 if none of the above are present. \|
+
+| *Level of measurement, and what it allows* \| Nominal. 4 named categories with no order, with the potential for a chi-squared test of association. \|
+
+| *Coded values* \|3 - Confrontation of establishment and opponents. 2 - Confrontation of the establishment. 1 - Confrontation of opponents.0 - No confrontation of opponents or establishment \|
+
+| *Edge-case decision rules* \| If you cannot figure out if the post confronts both the establishment and opponents, mark it as the value most present. If you cannot figure out if the post is confrontational, mark as 0. \|
+
+| *Validity sentence* \| I would doubt the validity of this variable if posts coded as confrontational were only about policy instead of those in power. \|
+
+## Variable 3: Personality Post
+
+| *Conceptual definition and source* \|As social media becomes a way to circumvent traditional media sources during a campaign, potential voters are relying on character testaments for voting heuristics (McGregor, 2018). In other words, voters are taking the characteristics, presentation, and personality of the politicians as presented on social media into account when casting their ballot. I argue that politicians sharing their personality and lives outside of their campaign endears them to voters. For this section, discussion of the location of their constituency is also important (Put, 2021). Are candidates discussing the city or state they’re campaigning in? \|
+
+| *Operational definition* \|Watch the whole video. Mark as 1 if the video “revealed the aspect of a candidate’s personal life” (McGregor, 2018). Mark as 2 if the video “presented family or personal preferences” (McGregor, 2018). Mark as 3 if the video “contained some form of self-disclosure” (McGregor, 2018). Mark as 4 if the video contains discussion of the candidate’s tie to the constituency they are running for. Mark as 5 if the politician is charismatic — which I define as a politician acting in a way that one would not particularly believe a politician would act. Mark as 6 if the video has more than one of the above values and take note of which values are present. Mark as 0 if the video does not discuss any of the above. \|
+
+| *Level of measurement, and what it allows* \|Nominal. 7 named categories with no order, with the potential for a chi-squared test of association. \| Coded values \| 6 - More than one value. 5 – Charisma. 4 - Discussion of constituency. 3 - Self-disclosure. 2 - Family or personal preferences. 1 - Personal life. 0 - No discussion of personal life. \|
+
+| *Edge-case decision rules* \| If you cannot decide which marker of a personality post is present, mark as 5 and label all the values present. If you cannot identify which marker of personality is present, code as 5 and label as unknown which markers are present. \|
+
+| *Validity sentence* \| I would doubt the validity of this variable if a majority of the collected posts did not feature an aspect of the candidate’s personality. \|
+
+## Variable 4: Cultural Issues/ Religion
+
+| *Conceptual definition and source* \| A growing percentage of Americans are reporting that religion plays a role in the candidates that they vote for (Rotolo & Smith, 2026). Religious identification has also been a point of contention for both candidates — who both identify as Muslim — with both candidates and the public condemning their religious beliefs (Offenhartz, 2025; Gibbons, 2026)\|
+
+| *Operational definition* \|Watch the full video. Mark as 1 if the video content discusses religion and label which religion is mentioned. Mark as 2 if the candidate defends or discusses their religion (Islam) in the video. Mark as 0 if the video does not discuss religion.\|
+
+| *Level of measurement, and what it allows* \| Nominal. Three named categories with no order, with the potential for a chi-squared test of association. \|
+
+| *Coded values* \| 2 -Islam. 1 - Another religion. 0 - No religion. \|
+
+| *Edge-case decision rules* \| If there is religion mentioned but you are unsure which one, mark as 1. If the video is confrontational about any religion label in variable 2.\|
+
+| *Validity sentence* \| I would doubt the validity of this variable if a majority of the posts did not mention religion at all. \|
+
+## Variable 4: Virality
+
+| *Conceptual definition and source* \| Social media is a unique platform that allows for rapid dissemination of information and engagement with users. A unique aspect of social media is its ability to produce “trends” and “viral” moments that can be recreated. I would define virality as something that recreates a trend as seen elsewhere on the platform. The trend could be a song, a dance, a meme, or a sound many people have been using across various video-based platforms. This section also includes moments that became viral moments as a result of the candidate’s media presence. Celebrities also play an increasingly large role in the political realm (both political celebrities such as podcasters or streamers, online influencers, and traditional celebrities). Virality is important to measure because it can help determine if a candidate is able to reach a wider audience and engage with users in a way that is culturally relevant.\|
+
+| *Operational definition* \|Watch the full video. Mark as 3 if the video contains a celebrity of any niche and uses a viral sound, song, dance, meme, or sound. Mark as 2 if the video contains a celebrity from any niche. Mark as 1 if the video content uses a viral sound, song, dance, meme, or sound. Mark as 0 if the video does not use any viral content. \|
+
+| *Level of measurement, and what it allows* \| Nominal. Four named categories with no order, with the potential for a chi-squared test of association. \|
+
+| *Coded values* \| 3 - Both celebrity and viral content. 2- Celebrity. 1 - Viral content. 0 - No viral content. \|
+
+| *Edge-case decision rules* \| If the video seems to pull from a trend but you are unsure which one, mark as 1. If you are unable to identify the trend, mark as 0. Make sure to search the various definitions of virality on a different platform or check the sound used to see if it is something others have used frequently. \|
+
+| *Validity sentence* \| I would doubt the validity of this variable if a majority of the posts did not contain viral content. \|
+
+## Decision rules for the whole code book
+
+1.  Before coding, ensure that all videos are in the correct time-frame of analysis and relevant to the campaign.
+2.  If an item is unclear or ambiguous, code as 0
+3.  If an item is off-topic, code as 0
+
+## Examples
+
+For example, if a video is about the candidate's personal life and also discusses the economy, it would be coded as 5 for variable 3 (Personality Post) and 1 for variable 1 (Discussion of Voter Issues/ Campaign Promises). If a video discusses religion and is also confrontational to opponents, it would be coded as 2 for variable 4 (Cultural Issues/Religion) and 1 for variable 2 (Discussion of Opponents/Confrontational). If a video does not discuss any of the variables, it would be coded as 0 for all variables.
+
+| Discussion of voter issues/ campaign promises 1 \| a: The video discusses a candidate's plan to lower rent costs and freeze existing rates. b: the video discusses a candidate's plan to expand healthcare coverage for all citizens. \|
+
+Discussion of voter issues/ campaign promises 0 \| a: The video talks about the candidate's wife. b: the video discusses the candidate's love of sports. \| \| Cultural Issues/ religion 2 \| a: A candidate defends their religious beliefs. b: A candidate discusses the role of their religion in their political views. \| \| Cultural Issues/ religion 1 \|a: A constituent asks the candidate about their views on Israel and Judism. b: A constituent asks about the candidate's stance on their opponent's religious beliefs. \| \| Cultural Issues/ religion 0 \|a: A candidate talks about policy changes they want to make. b: The candidate discusses their family. \|
+
+# Part 2: Reliability protocol
+
+There is only one coder for this study, so every reliability claim here is about my own consistency over time, intracoder reliability (stability), not agreement between two coders.
+
+## 6. The statistic and its threshold
+
+I will be using Cohen's kappa to measure my intracoder reliability (stability) for each variable. I chose Cohen's kappa because of its ability to account for the differences in values coded by different coders. This measurement also works well with nominal data, which is the type of data I am collecting. I chose this measurement over Krippendorff's alpha because of its focus on nominal data and its ability to account for chance (Lombard et al., 2002). Cohen's kappa does have its limitations for this study. Cohen's kappa is meant to measure agreement between two coders, since I am only one coder, I will be using it to measure my own stability over time. The percent agreement alone is not enough because it doesn't account for chance agreement.
+
+The threshold for Cohen's kappa is between 0.61-.80, which is considered substantial (Landis & Koch, 1977). A stability figure is a weaker claim than agreement between two coders and will not be reported as if it were one.
+
+## 7. The stability procedure and a fresh sample
+
+I will re-code 1 video from each candidate's campaign. 10 percent of the videos I plan on analyzing (20 videos; 10 from each candidate) is 1.4, so I will round up and re-code 2 videos. These videos will be re-coded at least 48 hours after my first pass, and my first codes will be hidden while I do.
+
+The videos will be chosen randomly from my total 20 videos, but they will both come from a seperate candidate. Following the freezing of my codebook, I will label each video with a unique identifier and then randomly select the videos to be re-coded. I will exclude the videos chosen for the sampling plan.
+
+## 8. When it fails, and reporting a disappointing number
+
+If a variable falls below .61, I will re-code those variable only. I will adjust my codebook to clarify the definitions and edge-case decision rules for the individual variables. I will re-code selected videos in alignment with new definitions and decision rules to ensure I am not coding in line with my habits. All data will be reported, even if the stability figure is low. All data and changes will be reported.
+
+## 9. Single-coder safeguards
+
+1.Rules before coding: I wrote every category's inclusion and exclusion rule in Part 1 before coding the study sample. 2. A frozen codebook with a change log: I freeze the codebook after the pilot and log every later change with its date, the rule changed, and the reason. 3. No coding of ambiguous items: If I cannot decide which category the content belongs to, I will code as 0 and note the ambiguity. 4. If you are unsure of what is being discussed in the post, find an alternate source to clarify the content. News sources, research articles, and the candidate's campaign website should be used to clarify unclear content. If the content is still unclear, code as 0 and note the ambiguity.
+
+## 10. Second-coder counterfactual
+
+If this study accounted for a second coder, I would double-code all 14 videos. Most of the paper will be an analysis of the content in the videos, so this would ensure that the coding is reliable. I would still rely on Cohen's kappa to measure the intercoder reliability because of its functionality with two coders. To train the second coder, I would pull other videos from the same candidates' campaigns not included in the initial sample and have the second coder follow the same rules to code them. The variables most at risk for disagreement would be the personality post variable, with the various options and ambiguity in the types of content this could encapsulate. In case of disagreement, we would discuss our reasoning and decide on the final code together. Otherwise the post will receive a 0.
+
+## References
+
+Abbe, O. G., Goodliffe, J., Herrnson, P. S., & Patterson, K. D. (2003). Agenda setting in congressional elections: The impact of issues and campaigns on voting behavior. Political Research Quarterly, 56(4), 419-430.
+
+Apuke, O. D. (2018). The role of social media and computational propaganda in political campaign communication. Journal of Language and Communication, 5(2), 225-251.
+
+McGregor, S. C. (2018). Personalization, social media, and voting: Effects of candidate self-personalization on vote intention. New media & society, 20(3), 1139-1160.
+
+Put, G. J. (2021). Is there a friends-and-neighbors effect for party leaders?. Electoral Studies, 71, 102338.
+
+Rotolo, C., & Smith, G. A. (2026, May 14). Americans” Views of Religion’s Role in Government and Christian Nationalism. Pew Research Center. https://www.pewresearch.org/religion/2026/05/14/how-americans-feel-about-religions-influence-in-government-and-public-life/
+
+Lombard, M., Snyder‐Duch, J., & Bracken, C. C. (2002). Content analysis in mass communication: Assessment and reporting of intercoder reliability. Human communication research, 28(4), 587-604.
+
+Landis, J. R., & Koch, G. G. (1977). The Measurement of Observer Agreement for Categorical Data. Biometrics, 33(1), 159–174. https://doi.org/10.2307/2529310

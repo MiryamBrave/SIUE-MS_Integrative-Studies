@@ -1,0 +1,119 @@
+# Codebook
+
+
+# Appendix A: Codebook
+
+## A.1 Unit of Analysis
+
+The unit of analysis was one complete YouTube video published on the Sky Sports YouTube channels. Each video was assigned a unique video ID and recorded as one row in the dataset. The study examined eligible match-related content concerning the English Premier League (men's football) and the Women's Super League (women's football).
+
+## A.2 Video Identification and Metadata Variables
+
+| Variable | Definition | Codes / Format | Coding Rules |
+|---|---|---|---|
+| `video_id` | Unique identifier assigned to each sampled video. | Unique ID | Each video receives one ID. The same ID is retained during the second coding pass. |
+| `channel` | Sky Sports YouTube channel where the video was published. | Channel name | Record the channel associated with the original upload. |
+| `League/Gender` | Identifies the football league and gender category represented by the video. | Men; Women | Code Men for Premier League content and Women for WSL content. |
+| `video_title` | Original title of the YouTube video. | Text | Record the title as displayed on YouTube. |
+| `video_url` | Direct link to the sampled video. | URL | Record the original video URL. |
+| `upload_date` | Date the video was published on YouTube. | Date | Record the displayed publication date. |
+| `total_duration_min` | Total length of the video. | Numeric minutes | Record the complete video duration in minutes. |
+
+## A.3 Eligibility
+
+| Variable | Definition | Codes | Coding Rules |
+|---|---|---|---|
+| `eligible` | Determines whether a sampled video meets the study's inclusion criteria. | Yes; No | Code Yes when the video meets the study's defined match-related content and sampling criteria. Code No when it does not meet those criteria. Excluded videos are retained in the dataset for transparency but omitted from the eligible-video analysis. |
+
+Only videos coded Yes were included in the main content analysis.
+
+## A.4 Programming Type
+
+| Variable | Definition | Codes | Coding Rules |
+|---|---|---|---|
+| `programming_type_p1` | Programming format identified during the first coding pass. | Analysis; Interview; Podcast | Classify each eligible video according to its dominant programming format. |
+| `programming_type_p2` | Programming format identified during the second coding pass. | Analysis; Interview; Podcast | Apply the same categories and decision rules independently during the second pass. |
+
+**Category definitions:**
+
+- **Analysis:** A video primarily presenting examination or discussion of football matches, team performance, tactics, or related football developments.
+- **Interview:** A video primarily consisting of an interview or question-and-answer exchange with a player, manager, coach, pundit, or other football-related participant.
+- **Podcast:** A video primarily presented as a podcast-style discussion involving one or more presenters or contributors.
+
+When a video contained multiple elements, its dominant format determined the programming-type classification.
+
+## A.5 Content Topics
+
+The following variables recorded whether specific topics appeared in each eligible video.
+
+| Variable | Definition | Codes | Coding Rules |
+|---|---|---|---|
+| `topic_performance_p1` | Whether match or team performance was discussed during the first coding pass. | Yes; No | Code Yes when the video substantively discusses player, team, or match performance. |
+| `topic_performance_p2` | Performance topic identified during the second coding pass. | Yes; No | Apply the same definition independently. |
+| `topic_tactics_p1` | Whether football tactics were discussed during the first coding pass. | Yes; No | Code Yes when the video substantively discusses formations, tactical decisions, strategies, positioning, or playing style. |
+| `topic_tactics_p2` | Tactics topic identified during the second coding pass. | Yes; No | Apply the same definition independently. |
+| `topic_controversy_p1` | Whether a football-related controversy was discussed during the first coding pass. | Yes; No | Code Yes when the video substantively discusses a disputed decision, disciplinary issue, refereeing controversy, or other contentious football-related issue. |
+| `topic_controversy_p2` | Controversy topic identified during the second coding pass. | Yes; No | Apply the same definition independently. |
+
+A topic was coded Yes only when it received substantive discussion. A passing reference was not sufficient.
+
+## A.6 Featured Clubs
+
+| Variable | Definition | Codes / Format | Coding Rules |
+|---|---|---|---|
+| `featured_club_p1` | Club or clubs receiving substantive attention in the video during the first coding pass. | Club name(s) | Record the name of each club receiving substantive match or club analysis. Separate multiple clubs using semicolons. |
+| `featured_club_p2` | Club or clubs receiving substantive attention during the second coding pass. | Club name(s) | Apply the same inclusion rules independently. |
+
+Club names were standardized to support consistent counting and comparison. A brief mention of a club without substantive discussion was not sufficient for inclusion.
+
+## A.7 Analysis Duration
+
+The duration variables measured the amount of substantive analytical content in each video. Time was recorded in minutes and seconds.
+
+| Variable | Definition | Codes / Format | Coding Rules |
+|---|---|---|---|
+| `match_analysis_duration_p1` | Duration devoted to substantive match analysis during the first coding pass. | MM:SS | Record the time spent analyzing a specific match, including performance, tactics, and relevant match developments. |
+| `match_analysis_duration_p2` | Match-analysis duration recorded during the second coding pass. | MM:SS | Apply the same timing rules independently. |
+| `club_analysis_duration_p1` | Duration devoted to substantive analysis of a particular football club during the first coding pass. | MM:SS | Record time spent discussing a club's performance, tactics, players, or broader football-related developments. |
+| `club_analysis_duration_p2` | Club-analysis duration recorded during the second coding pass. | MM:SS | Apply the same timing rules independently. |
+
+Only substantive analytical discussion was counted. Advertisements, unrelated conversation, introductions, transitions, and other non-analytical material were excluded. Brief club mentions without substantive analysis were not counted as club-analysis time.
+
+Where multiple clubs received substantive analysis, the relevant analytical time was recorded for the clubs discussed.
+
+## A.8 Coding Time Variables
+
+| Variable | Definition | Codes / Format | Coding Rules |
+|---|---|---|---|
+| `first_pass_minutes` | Time spent coding the video during the first coding pass. | Numeric minutes | Record the time taken to complete the first coding pass. |
+| `second_pass_minutes` | Time spent coding the video during the second coding pass. | Numeric minutes | Record the time taken to complete the second coding pass. |
+
+These variables documented the time required to complete each coding round and were not treated as measures of video content.
+
+## A.9 Club-Level Sponsorship Lookup
+
+A separate club-level lookup table was used to examine the relationship between women's club media attention and the commercial visibility of associated men's clubs.
+
+| Variable | Definition | Codes / Format | Coding Rules |
+|---|---|---|---|
+| `Womens_Football_Club` | Name of the WSL club included in the sponsorship comparison. | Club name | Record the standardized WSL club name. |
+| `Has_Associated_Mens_Club` | Indicates whether the WSL club has an associated men's club for the comparison. | Yes; No | Code Yes where an associated men's club is identified. |
+| `Count_Men_Club_Sponsors` | Number of sponsors recorded for the associated men's club. | Numeric count | Record the sponsor count using the study's club-level sponsorship lookup. |
+| `n` | Number of appearances of the WSL club in eligible Sky Sports WSL videos. | Numeric count | Count the club's appearances in the featured-club variable. Clubs with no appearances were assigned zero. |
+
+The sponsorship lookup was kept separate from the video-level dataset because sponsor counts represented club-level rather than video-level information. Clubs without an associated men's club were excluded from the sponsorship correlation analysis.
+
+## A.10 Missing Values and Data Handling
+
+Missing or unavailable values were treated as missing data rather than assigned an assumed category or duration. Ineligible videos were excluded from analyses of programming type, topics, featured clubs, and analytical duration.
+
+Multiple featured clubs were separated into individual club entries when calculating club appearances. Club names were standardized before counting to prevent spelling differences from producing separate categories.
+
+## A.11 Intra-Coder Reliability Procedure
+
+To assess intra-coder consistency, the same sampled videos were coded twice by the researcher.
+
+The second coding pass was conducted at least 48 hours after the first pass. During the second pass, first-pass coding entries were hidden or shuffled to reduce the influence of previously recorded decisions. The same video IDs were retained so that the two coding rounds could be compared.
+
+Categorical variables were assessed using Krippendorff's alpha. The study used .80 as the target threshold for acceptable intercoder-style reliability. The two coding rounds were also compared for consistency in the recorded duration variables.
+

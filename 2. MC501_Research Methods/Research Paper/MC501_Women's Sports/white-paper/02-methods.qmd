@@ -1,0 +1,59 @@
+# Methods
+
+## Unit of Analysis
+
+The unit of analysis was one complete YouTube video published on the Sky Sports Women’s Super League (WSL) and Sky Sports Premier League channel. Each video received one record in the coding dataset. Videos were not divided into one-minute segments. Instead, the entire video was reviewed to determine its eligibility, programming type, topics discussed, featured clubs, and the amount of time devoted to substantive match and club analysis. This unit of analysis was appropriate because the study examined the broadcaster’s published video content and compared the amount and type of analysis contained in each upload.
+
+## Population, Frame, and Sample
+
+The population of interest consisted of Sky Sports YouTube programming related to matches in the Women’s Super League and English Premier League. The intended seasonal period was August 27, 2025, through May 31, 2026. However, the actual coded sample covered videos collected between December 10, 2025, and March 27, 2026.
+
+The sampling frame consisted of publicly accessible videos on the official Sky Sports WSL and Sky Sports Premier League YouTube channels. The final dataset contained 50 videos: 25 from each channel. Of these, 46 met the eligibility criteria, with 23 eligible videos from each channel. Four videos were excluded, two from each channel.
+
+The sample was balanced between the two channels to support a descriptive comparison. However, it was not established as a documented probability sample of all uploads. Therefore, the findings describe the videos included in the study and should not be generalized to all Sky Sports YouTube content or the entire 2025/26 season.
+
+The target sample of 50 videos was selected to provide a balanced comparison between the two channels, with 25 videos initially selected from each. The pilot study indicated an average coding time of approximately 16.82 minutes per video. Based on this rate, coding all 50 videos twice required approximately 28 hours and 2 minutes. This estimate provided a practical indication of the workload involved in completing the study. The final analytical sample consisted of 46 eligible videos after screening.
+
+## Video Selection Procedure
+
+Videos were selected through a manual review of uploads published on the official Sky Sports WSL and Sky Sports Premier League YouTube channels between December 10, 2025, and March 27, 2026. Each video within the selected date range was reviewed against the study's eligibility criteria. Videos were included when they contained substantive discussion or analysis of match performance, tactics, strategy, or significant match incidents. Match highlights without substantive analysis, promotional content, interviews without substantive match analysis, and previews without analysis were excluded. This screening process resulted in a sample of 50 videos, with 25 initially selected from each channel. Following eligibility screening, 46 videos (23 from each channel) were retained for analysis.
+
+## Data Provenance
+
+The data consisted of publicly accessible videos retrieved from the official Sky Sports WSL and Sky Sports Premier League YouTube channels. The collection period covered December 10, 2025, through March 27, 2026. For each video, identifying information such as its title, channel, upload date, URL, and total duration was recorded.
+
+Videos were eligible when they were specific to the WSL or Premier League and contained substantive discussion of a match, team or player performance, tactics or strategy, or a significant match incident. Highlights-only videos, promotional material, interviews without substantive match analysis, and previews without substantive analysis were excluded. Mixed-format videos were included when they contained an identifiable section of substantive analysis. In those cases, only the time devoted to substantive analysis was counted in the duration measures.
+
+The study was limited to videos available on the two selected YouTube channels. It did not include television broadcasts that were not uploaded to those channels, videos published on other Sky Sports channels, or deleted or private uploads.
+
+## The Codebook
+
+The codebook was used to apply consistent coding rules to each video. It included identifying information and content-related variables.
+
+The identifying variables recorded the video ID, channel, title, upload date, URL, total video duration, and eligibility decision. Programming type classified eligible videos into three categories: analysis, interview, and podcast. Match-analysis duration was recorded separately as a measure of the time devoted to substantive match analysis.
+
+Three topic variables recorded whether a video included discussion of performance, tactics, and controversy. Featured-club coding identified the clubs receiving substantive attention in each video. A passing mention of a club was not counted as substantive attention.
+
+Two duration variables measured the amount of substantive content. Match-analysis duration recorded the total time devoted to substantive match analysis, while club-analysis duration recorded the time devoted to substantive analysis of a particular club. When a video discussed multiple clubs, the analysis time attributable to each club was recorded separately.
+
+A separate club-level lookup table recorded the number of commercial sponsors associated with affiliated men's clubs. This information was not treated as a video-level variable. It was used as an exploratory indicator of commercial visibility for the WSL club comparison. The complete codebook is provided in Appendix A.
+
+## Preparing the Data
+
+After coding, the data were organized into a spreadsheet with one row for each video. The first-pass coding was used for the main descriptive analysis. Videos that did not meet the eligibility criteria were excluded from the eligible-video comparisons.
+
+Duration values were recorded in minutes and seconds and converted into seconds for analysis in R. The sponsor information remained in a separate club-level lookup table and was connected to the WSL club-appearance data for the exploratory comparison. Descriptive frequencies, percentages, means, medians, and total durations were calculated to summarize the coded material. Spearman’s rank correlation was used for the exploratory sponsor-count analysis.
+
+## Reliability
+
+Intracoder stability was assessed by comparing the first and second coding passes. During the second pass, the first-pass codes were hidden, and the videos were presented in a different order to reduce the possibility of remembering previous coding decisions.
+
+Krippendorff’s alpha was calculated for five categorical variables: programming type, performance, tactics, controversy, and featured club. The alpha value was 1.00 for all five variables, indicating complete agreement between the two coding passes. The predetermined reliability threshold was .80.
+
+For the duration variables, exact agreement was assessed separately. Club-analysis duration matched in all 46 eligible videos (100%). Match-analysis duration matched in 45 of 46 videos (97.8%). The only difference occurred in video V12, for which the first pass recorded 1 minute and 35 seconds, while the second pass recorded 1 minute and 25 seconds.
+
+Because the study involved one coder, these results measure intracoder stability rather than agreement between independent coders. This is an important limitation of the reliability procedure.
+
+## Pre-registration and Departures
+
+The study was initially developed through a research proposal that outlined the research questions, hypotheses, theoretical framework, proposed sampling approach, variables, and analysis procedures. However, the completed study differed from the original proposal in several ways. The original plan proposed examining match-analysis segments and using segments as the unit of analysis. The completed study instead used the full YouTube video as the unit of analysis, with one record for each video. The original proposal also proposed a 60-minute sampling target and random selection if necessary. The completed study used a manually selected sample of 50 videos, with 25 initially selected from each channel. Following eligibility screening, 46 videos were retained for analysis. The collection period was December 10, 2025, through March 27, 2026. These changes are acknowledged to distinguish the original research plan from the procedures used in the completed study.

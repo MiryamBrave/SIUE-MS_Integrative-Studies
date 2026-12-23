@@ -1,0 +1,29 @@
+# Discussion
+
+## The Findings and the Theory
+
+The findings provide insight into differences in how Sky Sports presents men's and women's domestic football through its YouTube channels. The men's football videos contained longer periods of match and club analysis, while the women's videos had shorter analysis durations and a different distribution of programming types. These findings can be examined through the Political Economy of Communication and Gatekeeping Theory.
+
+Political Economy of Communication provides a useful framework for examining the relationship between media production, commercial structures, and the distribution of media attention (Mosco, 2009). The greater amount of analysis time devoted to men's football in the sampled videos raises questions about the relationship between commercial media structures and the visibility of men's and women's sports. However, the study does not establish that commercial interests directly caused these differences.
+
+Gatekeeping Theory also helps explain the differences in the selection and presentation of football content (Hardin, 2005). The concentration of women's club coverage among Chelsea, Manchester City, and Arsenal demonstrates that some clubs received more attention than others in the sampled videos. The absence of several clubs from the sample also illustrates differences in which teams received visibility.
+
+Overall, the findings are consistent with examining sports media coverage through political economy and gatekeeping perspectives. However, an alternative explanation is that programming differences reflect audience demand or interest. Since this study did not measure audience preferences, views, or engagement, it cannot determine whether audience demand influenced the coverage patterns.
+
+## Significance and Size
+
+The findings indicate statistically significant differences in the amount of analysis devoted to men's and women's football in the sampled videos. Men's videos contained an average of 466.52 seconds (7 minutes and 47 seconds) of match analysis, compared with 159.70 seconds (2 minutes and 40 seconds) for women's videos. This difference was statistically significant, t(35.34) = 3.95, p < .001, with a large effect size (Cohen's d = 1.17). Similarly, men's videos contained an average of 552.17 seconds (9 minutes and 12 seconds) of club analysis, compared with 242.65 seconds (4 minutes and 3 seconds) for women's videos. This difference was also statistically significant, t(38.31) = 3.30, p = .002, with a large effect size (Cohen's d = 0.97). Together, these results indicate that the differences in analysis time were not only statistically significant but also substantial in size within the sample.
+
+The relationship between men's club sponsor counts and appearances of their associated women's clubs was weak and not statistically significant (Spearman's ρ = .283, p = .288, n = 16). The statistical power for this analysis was low (.189), meaning the study had limited ability to detect an association if one existed. Therefore, the findings do not provide sufficient evidence that men's club sponsorship levels were associated with the amount of attention their affiliated women's clubs received.
+
+This weak relationship does not support the specific political economy expectation behind H2 that women's clubs associated with more commercially prominent men's clubs would receive greater match-analysis attention. However, the result does not establish that commercial factors have no influence on coverage. The small number of clubs examined and the low statistical power limit the conclusions that can be drawn. Other factors, such as recent team performance, audience interest, and editorial decisions, may also influence which women's clubs receive attention.
+
+## Limits
+
+This study has several limitations. First, the analysis was restricted to 46 eligible videos published on the Sky Sports WSL and Sky Sports Premier League YouTube channels between December 10, 2025, and March 27, 2026. Therefore, the findings represent the videos included in the sample and cannot automatically be generalized to all Sky Sports programming, other broadcasters, or the entire football season.
+
+Second, the study used a single-coder design. All videos were coded by one researcher, and reliability was assessed by comparing the researcher's first and second coding passes. Although Krippendorff's alpha was 1.00 for the five categorical variables, this demonstrates consistency within one coder rather than agreement between independent coders. A second coder could have provided an independent assessment of the coding decisions and helped identify differences in interpretation. In particular, identifying which clubs received substantive attention required judgment, making featured-club classification vulnerable to individual interpretation. Duration measurements could also have benefited from independent verification.
+
+Third, the study used the number of sponsors associated with men's clubs as an indicator of commercial visibility. This measure does not directly represent the financial resources, sponsorship value, or commercial strength of the women's clubs themselves. Consequently, it provides only a limited measure of commercial establishment.
+
+Finally, the study examined published video content rather than Sky Sports' internal editorial decisions or audience preferences. It therefore cannot establish why certain clubs received more coverage or whether audience demand influenced programming decisions.

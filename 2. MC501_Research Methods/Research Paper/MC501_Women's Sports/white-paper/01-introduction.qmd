@@ -1,0 +1,50 @@
+# Introduction
+
+Sports media do more than report scores or describe performances. Through decisions about which competitions receive coverage, which clubs are featured, what formats are published, and how much time is devoted to analysis, media organizations help determine which teams and athletes become visible to audiences. This matters in football, a sport historically associated with masculinity and with unequal institutional access for women. Women’s football has grown in professionalism, participation, audience interest, and public recognition, but growth in the sport does not automatically guarantee comparable media attention.
+
+Previous research has examined how women’s football is represented in the media, particularly during major international tournaments. Petty and Pope (2019), in their study of English newspaper coverage of the 2015 FIFA Women’s World Cup, found that the tournament received significant and largely positive coverage. Similarly, Coche (2022) examined Eurosport’s online coverage of the 2019 FIFA Women’s World Cup across four European countries. The study found that women’s football received a greater share of coverage on some platforms than women’s sport typically receives, although the tournament still competed with men’s club football for media attention. More recently, Pope et al. (2024) compared English newspaper coverage of the 2015 and 2019 Women’s World Cups. They found that coverage had increased and remained largely respectful, but fans raised concerns that the increased attention was temporary and concentrated around the tournament period.
+
+Research on sports media more broadly also highlights the continuing visibility gap. Godoy-Pressland (2014), examining British Sunday newspapers, found that female athletes remained significantly underrepresented in print sports coverage. Together, these studies demonstrate progress in the visibility and representation of women’s football, particularly during major international competitions, while also showing that broader inequalities in sports media remain.
+
+An important question, therefore, is whether women’s football receives sustained coverage during the domestic league season, not only attention during major international competitions. National-team tournaments such as the FIFA Women’s World Cup and UEFA Women’s Euros can generate concentrated periods of visibility, but these events occur periodically. The Women’s Super League, by contrast, is a seasonal competition with weekly matches, club rivalries, changing standings, player performances, and narratives that develop throughout the year. Studying league coverage therefore offers a way to examine the regular media attention that women’s football receives between major tournaments and beyond the brief periods of heightened international interest.
+
+
+## The Question and the Gap
+
+Sports media play an important role in determining which sports, teams, and athletes receive visibility and attention. Although digital platforms have created additional opportunities for sports coverage, the availability of these platforms does not necessarily mean that men's and women's sports receive equal attention. Previous research has consistently documented the underrepresentation of women's sports in traditional television news, highlight programs, and other media formats (Cooky et al., 2015, 2021; Messner et al., 2003). Research has also examined how women athletes are represented in sports media and how coverage can reinforce existing gender inequalities (Bruce, 2016; Fink, 2015).
+
+This issue remains relevant as sports broadcasting continues to expand into digital spaces. Sky Sports has established dedicated YouTube channels for the Women's Super League (WSL) and the Premier League, providing an opportunity to examine how the same broadcaster presents men's and women's domestic football through separate digital publishing platforms. However, the existence of dedicated channels does not establish whether the two leagues receive comparable amounts or types of analytical coverage.
+
+Previous research has examined gender disparities in sports news, television highlights, and digital media. However, less attention has been given to sustained match-analysis content published through dedicated YouTube channels for men's and women's domestic leagues by the same broadcaster. This study addresses that gap by comparing eligible match-related videos published on the Sky Sports WSL and Sky Sports Premier League YouTube channels. Specifically, it examines differences in video volume, programming formats, substantive match-analysis time, and the distribution of attention among WSL clubs. It also explores whether the attention given to WSL clubs corresponds with a limited measure of commercial visibility: the sponsor counts of their affiliated men's clubs.
+
+The study focuses on the 2025/26 season. Although the intended seasonal frame extends from August 2025 through May 2026, the actual coded sample consists of 50 videos collected between December 10, 2025, and March 27, 2026. Therefore, the findings describe the observed sample rather than the entirety of the season.
+
+## The Theoretical Lens
+
+This study primarily draws on the political economy of communication, which examines how media content and distribution are shaped by commercial interests, institutional structures, resource allocation, and market conditions (Mosco, 2009). From this perspective, sports coverage is not simply a reflection of sporting events or audience interests. It is also influenced by the organizations and commercial systems responsible for producing and distributing media content.
+
+Applied to this study, political economy provides a framework for examining how Sky Sports distributes attention between men's and women's domestic football. The comparison of video volume, programming formats, and substantive analysis duration provides measurable indicators of the visibility given to each league. The framework also informs the exploratory examination of whether WSL clubs associated with commercially prominent men's clubs receive greater attention.
+
+Gatekeeping theory complements this framework by examining how media organizations select, prioritize, and distribute information. In sports media, these decisions influence which competitions, teams, and sporting events receive coverage (Hardin, 2005). In this study, the selection of videos, the formats used, the topics discussed, and the clubs featured represent observable aspects of the publishing process.
+
+Together, political economy and gatekeeping suggest that differences in sports-media visibility should be examined in relation to both commercial and institutional conditions and the selection decisions reflected in published content. Accordingly, this study expects the Premier League channel to provide more match-analysis content and greater substantive analysis time than the WSL channel. It also expects WSL match-analysis attention to be concentrated among a relatively small number of clubs, particularly those associated with commercially prominent men's clubs.
+
+## A Rival Lens
+
+An alternative explanation for differences in sports-media coverage is the audience-demand perspective. From this perspective, media organizations may prioritize content based on the interests, preferences, and viewing habits of their audiences. Rather than emphasizing commercial structures or editorial gatekeeping, this explanation suggests that differences in coverage may reflect variations in audience demand for men's and women's football.
+
+For example, if the Premier League attracts greater audience interest, a broadcaster may provide more extensive match analysis because it expects that content to attract more viewers and engagement. Similarly, greater attention to certain WSL clubs could reflect their existing popularity and following rather than their association with commercially prominent men's clubs.
+
+This perspective offers a different interpretation from political economy and gatekeeping. While the primary framework directs attention toward commercial structures, resources, and editorial selection, the audience-demand perspective emphasizes viewer preferences as an explanation for publishing decisions.
+
+However, this study does not directly measure audience preferences, viewing figures, or audience engagement. Consequently, it cannot establish whether audience demand explains the observed differences. Instead, the audience-demand perspective provides an alternative explanation that should be considered when interpreting the findings. This distinction is important because differences in published content alone cannot establish the reasons behind a broadcaster's editorial decisions.
+
+## Research Questions and Hypotheses
+
+RQ1: How does the volume of eligible match-related videos and the amount of substantive match-analysis time differ between the Sky Sports WSL and Sky Sports Premier League YouTube channels during the 2025/26 season?
+
+H1: The Sky Sports Premier League channel will have a greater amount of substantive match-analysis time than the Sky Sports WSL channel.
+
+RQ2: Which Women's Super League clubs receive the greatest amount of match-analysis attention on the Sky Sports WSL YouTube channel, and how does that attention correspond with the commercial visibility of their affiliated men's clubs, where applicable?
+
+H2: Match-analysis attention on the Sky Sports WSL channel will be concentrated among a relatively small number of clubs, with greater attention expected for clubs associated with commercially prominent men's clubs.
